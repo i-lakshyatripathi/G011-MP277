@@ -103,7 +103,12 @@ def test_run_training_logs_runs_and_registers_champion(isolated_training_env):
     expected_sha256 = isolated_training_env["expected_sha256"]
     reg_name = isolated_training_env["registered_model_name"]
 
-    results = run_training(params_path=params_path, override_tracking_uri=tracking_uri)
+    isolated_model_path = isolated_training_env["params_path"].parent / "model.joblib"
+    results = run_training(
+        params_path=params_path,
+        override_tracking_uri=tracking_uri,
+        output_model_path=isolated_model_path,
+    )
 
     # 1. Verify returned result structure
     assert results["data_sha256"] == expected_sha256

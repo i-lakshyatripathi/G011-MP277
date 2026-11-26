@@ -1,0 +1,38 @@
+# Ignore version control and local virtual environments
+.git
+.gitignore
+.venv
+venv
+env
+
+# Ignore bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ignore MLflow local tracking files (production model artifact is kept)
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Ignore raw data files and DVC cache
+data/raw/
+.dvc/
+.dvcignore
+
+# Ignore IDE, CI and deployment configuration
+.github/
+.vscode/
+.idea/
+k8s/
+reports/
+predictions/
+params.yaml
+README.md
+PROBLEM.md
+STUDENT_HANDBOOK.md
+GROUP.md
+findings.yaml

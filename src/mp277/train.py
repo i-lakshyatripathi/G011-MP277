@@ -105,6 +105,7 @@ def prepare_training_data(
 def run_training(
     params_path: Union[str, Path] = "params.yaml",
     override_tracking_uri: Optional[str] = None,
+    output_model_path: Optional[Union[str, Path]] = None,
 ) -> Dict[str, Any]:
     """
     Execute full training workflow:
@@ -239,9 +240,13 @@ def run_training(
     )
 
     # 8. Save selected fitted pipeline artifact to models/model.joblib
-    models_dir = Path("models")
-    models_dir.mkdir(parents=True, exist_ok=True)
-    joblib_path = models_dir / "model.joblib"
+    if output_model_path is not None:
+        joblib_path = Path(output_model_path)
+        joblib_path.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        models_dir = Path("models")
+        models_dir.mkdir(parents=True, exist_ok=True)
+        joblib_path = models_dir / "model.joblib"
     joblib.dump(best_pipeline, joblib_path)
     logger.info(f"Saved champion pipeline to {joblib_path.resolve()}")
 
